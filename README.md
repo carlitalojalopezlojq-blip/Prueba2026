@@ -1,11 +1,18 @@
-<div align="center">
+# EVOLUTION SBN 2027
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplicación web full-stack en React, TypeScript y Vite con servidor Express + WebSocket para multijugador en tiempo real, modos offline/campaña y cuentas opcionales en PostgreSQL.
 
-  <h1>Built with AI Studio</h2>
+## Desarrollo y ejecución
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Instalar dependencias: `npm install`
+- Servidor de desarrollo (puerto 3000): `npm run dev`
+- Verificación de tipos: `npm run lint`
+- Compilación de producción: `npm run build`
+- Ejecución de producción: `npm start`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Características principales
 
-</div>
+- Arena 2D/3D (Canvas + WebGL personalizado) con 12 arenas temáticas, 200+ frutas con efectos únicos y sistema completo de mutaciones, especies y evolución.
+- Modos offline (Supervivencia, Invasión, Duelo, Battle Royale, Infinito, Extremo, Exploración, Personalizado y Campaña por capítulos).
+- Multijugador online por WebSocket: salas públicas y privadas, expediciones cooperativas de 10 mundos, torneos, chat de voz, amigos e invitaciones.
+- Audio reactivo para jefes y arenas, personalización visual, trofeos 3D y soporte multilingüe (ES / EN / PT).

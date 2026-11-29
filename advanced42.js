@@ -1,0 +1,9 @@
+'use strict';
+const G=require('./shared/engine'),L=require('./shared/legends'),M=require('./shared/mutations'),D=require('./shared/domination');
+const W43=require('./world43'), Loadout=require('./loadout58');
+function init(s,settings){L.init(s);M.init(s,{arena:settings.arena,difficulty:settings.difficulty});D.init(s);s.domination.fruitTarget=600;s.domination.bots=settings.bots;s.online42=true;W43.init(s);M.enableRare51(s);return s;}
+function equip(s,p,mem){if(!p)return;Loadout.equip(s,p,mem);if(!s.online42)return;const sp=D.species.some(v=>v[0]===mem.species)?mem.species:'normal';p.species=sp;if(sp==='armor')p.shieldUntil=Math.max(p.shieldUntil,s.tick+120);if(sp==='spectral')p.ghostUntil=s.tick+80;}
+function tick(s){if(!s.online42)return;W43.tick(s);for(const p of Object.values(s.p)){if(G.isKing(p)||G.isBot(p))continue;if(p.comboUntil52>s.tick)p.energy=Math.min(100,p.energy+.25);if(p.mutation==='cyber')p.energy=Math.min(100,p.energy+.3);if(p.mutation==='cosmic'&&s.tick%2===0)for(const f of s.f){let dx=p.body[0][0]-f[0],dy=p.body[0][1]-f[1],d=dx*dx+dy*dy;if(d>1&&d<8100&&f[3]!==53){d=Math.sqrt(d);f[0]+=dx/d*2;f[1]+=dy/d*2;}}}}
+function event(s){if(!s.online42)return {};return {...W43.event(s),advanced42:true,rare51:(s.rare51||[]).map(({x,y,k})=>({x,y,k})),pickups:s.pickups.map(({x,y,k})=>({x,y,k})),weather:s.weather?.kind||null,attacks:Object.values(s.p).filter(G.isKing).flatMap(q=>[q.attack,...(q.heads||[]).map(h=>h.attack)].filter(Boolean).map(a=>({x:a.x,y:a.y,at:a.at}))),tick:s.tick};}
+function extra(q,s){if(!s.online42)return {};return {teleport43:q.teleport43||0,hp:q.hp,maxHp:q.maxHp,phase:q.phase,power:q.power||null,powerWait:Math.max(0,(q.powerCooldown||0)-s.tick),species:q.species,mutation:q.mutation,kills:q.kills||0,bossKills:q.bossKills||0};}
+module.exports={init,equip,tick,event,extra,use:L.use};
